@@ -1,4 +1,8 @@
-public class Main {
+import java.time.LocalDate;
+
+import static com.sun.org.apache.xalan.internal.lib.ExsltDatetime.leapYear;
+
+public class main {
 
     public static void leapYear(int year) {
         if (year % 4 == 0 && year % 100 != 0 || year % 400 == 0) {
@@ -8,31 +12,24 @@ public class Main {
         }
     }
 
-    public static void deviceYear(int deviceYear, int clientOS) {
+        public void suggestAppVersion(int clientOS, int clientDeviceYear) {
+            int currentYear = LocalDate.now().getYear();
+            String versionMessage = "Установите %s версию приложения для %s по ссылке";
+            String osType = clientOS == 0 ? "iOS" : "Android";
+            String versionType = clientDeviceYear < currentYear ? "облегченную" : "обычную";
 
-        if (deviceYear < 2015) {
-            if (clientOS == 0) {
-                System.out.println("Установите облегченную версию приложения для iOS по ссылке.");
-            } else if (clientOS == 1) {
-                System.out.println("Установите облегченную версию приложения для Android по ссылке.");
-            }
-        } else {
-            if (clientOS == 0) {
-                System.out.println("Установите приложение для iOS по ссылке.");
-            } else if (clientOS == 1) {
-                System.out.println("Установите приложение для Android по ссылке.");
-            }
+            System.out.println(String.format(versionMessage, versionType, osType));
         }
     }
 
-    public static void deliveryDistance(int deliveryDistance) {
+    public static void calculateDeliveryDistance(int calculateDeliveryDistance) {
         int total = 1;
-        if (deliveryDistance < 20) {
+        if (calculateDeliveryDistance < 20) {
             System.out.println("Потребуется дней: " + total);
-        } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
+        } else if (calculateDeliveryDistance >= 20 && calculateDeliveryDistance < 60) {
             total += 1;
             System.out.println("Потребуется дней: " + total);
-        } else if  (deliveryDistance >= 60 && deliveryDistance < 100) {
+        } else if  (calculateDeliveryDistance >= 60 && calculateDeliveryDistance < 100) {
             total += 2;
             System.out.println("Потребуется дней: " + total);
         } else {
@@ -46,9 +43,9 @@ public class Main {
         leapYear(2021);
 
         System.out.println("Задание 2");
-        deviceYear(2015, 1);
+        new LocalDate(2015, 1);
 
         System.out.println("Задание 3");
-        deliveryDistance(95);
+        calculateDeliveryDistance(95);
     }
 }
